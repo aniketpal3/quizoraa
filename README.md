@@ -12,7 +12,7 @@ Quizora is a full-stack MERN application that leverages the power of generative 
 
 ## 📸 Screenshot
 
-![Homepage Screenshot](ss/Screenshot%202026-02-25%20004758.pngCD)
+![Homepage Screenshot](ss/Screenshot%202026-02-25%20004758.png)
 
 
 ## Features
