@@ -10,6 +10,11 @@
 
 Quizora is a full-stack MERN application that leverages the power of generative AI to create interactive multiple-choice quizzes directly from user-uploaded PDF documents. It provides a seamless experience for both guests and registered users, featuring secure authentication and dynamic content generation.
 
+## 📸 Screenshot
+
+![Homepage Screenshot](ss/Screenshot%202026-02-25%20004758.png)
+
+
 ## Features
 
 -   **🤖 AI-Powered Quiz Generation**: Upload any One-page PDF document, and our backend will parse the text and use the Google Gemini API to generate a relevant, high-quality quiz.

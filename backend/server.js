@@ -2,36 +2,36 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
-const cookieParser = require('cookie-parser'); // Make sure this is imported
+const cookieParser = require('cookie-parser');
 const connectDB = require('./config/database');
 
-// --- Import Routes ---
+// Import Routes
 const authRoutes = require('./routes/user');
 const quizRoutes = require('./routes/quiz');
 
-// --- Initial Configurations ---
+// Load environment variables
 dotenv.config();
 
+// Initialize Express app
 const app = express();
 const PORT = process.env.PORT || 8000;
 
-// --- Database Connection ---
+// Connect to database
 connectDB();
 
-// --- Middlewares (Order is important!) ---
+// Middleware
 app.use(express.json());
-app.use(cookieParser()); 
+app.use(cookieParser());
 
+// CORS Configuration
 const allowedOrigins = [
-    "http://localhost:5173", 
-    "https://quizora-ai-quiz-app.vercel.app" 
+    "http://localhost:5173",
+    "https://quizora-ai-quiz-app.vercel.app"
 ];
 
-// Agar allowedOrigin ya fir simply agar humare frontend se koi request aati hai to usko entertain karo...
 app.use(
     cors({
         origin: function (origin, callback) {
-            // Allow requests with no origin (like mobile apps or curl requests)
             if (!origin) return callback(null, true);
             if (allowedOrigins.indexOf(origin) === -1) {
                 const msg = 'The CORS policy for this site does not allow access from the specified Origin.';
@@ -43,69 +43,18 @@ app.use(
     })
 );
 
-// --- Mount API Routes ---
+// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/quiz', quizRoutes);
 
-// --- Basic Test Route ---
+// Health check endpoint
 app.get('/', (req, res) => {
   res.json({ message: "Welcome to the Quizora API!" });
 });
 
-// --- Start the Server ---
+// Start server
 const server = app.listen(PORT, () => {
   console.log(`🚀 Server is running on port ${PORT}`);
 });
 
 server.timeout = 120000;
-
-
-
-
-// const express = require('express');
-// const dotenv = require('dotenv');
-
-// const authRoutes = require('./routes/user');
-// const quizRoutes = require('./routes/quiz');
-
-// const cookieParser = require('cookie-parser');
-// const cors = require('cors');
-
-// // 1. Import the database connection function from our new file
-// const connectDB = require('./config/database');
-
-// // Load environment variables from .env file
-// dotenv.config();
-
-// // 2. Execute the connection to the database
-// connectDB();
-
-// const app = express();
-// const PORT = process.env.PORT || 8000;
-
-// // Middleware to parse incoming JSON requests
-// app.use(express.json());
-// app.use(cookieParser());
-
-// // This configuration tells the backend to accept requests from your frontend
-// app.use(
-//     cors({
-//         origin: "http://localhost:5173", // The URL of your frontend application
-//         credentials: true, // This allows cookies to be sent and received 
-//     })
-// );
-
-// app.use('/api/auth', authRoutes);  
-// app.use('/api/quiz', quizRoutes); 
-
-
-// // A basic route to check if the server is alive
-// app.get('/', (req, res) => {
-//   res.json({ message: "Welcome to the Quizora API!" });
-// });
-
-// app.listen(PORT, () => {
-//   console.log(`🚀 Server is running on port ${PORT}`);
-// });
-
-

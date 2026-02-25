@@ -1,62 +1,12 @@
-// const jwt = require("jsonwebtoken");
-// require("dotenv").config();
-
-// // This function acts as our security guard
-// exports.auth = async (req, res, next) => {
-//     try {
-//         // Extract the token
-//         // The token can be in the request body, cookie, or "Authorization" header
-//         const token = req.cookies.token 
-//                     || req.body.token 
-//                     || req.header("Authorization").replace("Bearer ", "");
-
-//         // If token is missing, return an error
-//         if (!token) {
-//             return res.status(401).json({
-//                 success: false,
-//                 message: "Authentication token is missing.",
-//             });
-//         }
-
-//         // Verify the token using the secret key
-//         try {
-//             const decodedPayload = jwt.verify(token, process.env.JWT_SECRET);
-//             console.log("Decoded Token:", decodedPayload);
-            
-//             // Attach the decoded token's payload to the request object
-//             // This makes the user's ID and email available in the next controller
-//             req.user = decodedPayload;
-
-//         } catch (error) {
-//             // If verification fails (e.g., token is invalid or expired)
-//             return res.status(401).json({
-//                 success: false,
-//                 message: "Token is invalid.",
-//             });
-//         }
-
-//         // If the token is valid, pass the request to the next middleware/controller
-//         next();
-
-//     } catch (error) {
-//         return res.status(500).json({
-//             success: false,
-//             message: "Something went wrong while validating the token.",
-//         });
-//     }
-// };
-
-
 const jwt = require("jsonwebtoken");
 require("dotenv").config();
 
-// middleware to verify the user token...
+// Middleware to verify the user token
 exports.auth = async (req, res, next) => {
     try {
-        // extract token...
         let token = null;
 
-        // Check for token in Authorization header...
+        // Check for token in Authorization header
         const authHeader = req.header("Authorization");
         if (authHeader && authHeader.startsWith("Bearer ")) {
             token = authHeader.replace("Bearer ", "");
@@ -70,7 +20,7 @@ exports.auth = async (req, res, next) => {
             token = req.body.token;
         }
 
-        // If no token was found in any location
+        // If no token found
         if (!token) {
             return res.status(401).json({
                 success: false,

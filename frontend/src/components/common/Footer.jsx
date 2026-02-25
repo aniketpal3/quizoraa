@@ -36,16 +36,9 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-white mb-4">Connect With Us</h3>
             <div className="flex space-x-4">
+            
               <a 
-                href="https://www.instagram.com/arin_vk18" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-gray-400 hover:text-indigo-400 transition-colors"
-              >
-                <Instagram />
-              </a>
-              <a 
-                href="https://www.linkedin.com/in/arin-pandey-74b872300" 
+                href="https://www.linkedin.com/in/aniket-pal-89632b385/" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="text-gray-400 hover:text-indigo-400 transition-colors"
@@ -53,7 +46,7 @@ const Footer = () => {
                 <Linkedin />
               </a>
               <a 
-                href="https://github.com/ArinPandey" 
+                href="https://github.com/aniketpal3" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="text-gray-400 hover:text-indigo-400 transition-colors"
@@ -67,7 +60,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-gray-700 text-center text-gray-500">
-          <p>&copy; {currentYear} Quizora. All Rights Reserved. By Arin Pandey</p>
+          <p>&copy; {currentYear} Quizora. All Rights Reserved. By Aniket Pal</p>
         </div>
       </div>
     </footer>
